@@ -69,7 +69,7 @@ tb_partidasaway AS (
         END, 0)) AS winAway,
         sum(COALESCE(CASE WHEN wl_away = 'L' THEN 1 ELSE 0
         END, 0)) AS loserAway
-    FROM gae
+    FROM game
     GROUP BY team_id_away
     ORDER BY mediaptsAway DESC
 )
@@ -90,8 +90,8 @@ tb_pttotal AS (
         t1.partidasHome + COALESCE(t2.partidasAway, 0) AS partidasTotais,
         t1.winHome + COALESCE(t2.winAway, 0) AS winTotais,
         t1.loserHome + COALESCE(t2.loserAway, 0) AS loserTotais,
-        ROUND(1. * (t1.winHome + COALESCE(t2.winAway, 0)) / (t1.partidasHome + COALESCE(t2.partidasAway, 0)), 2) AS win_ra
-    FROM tb_partidashome AS 
+        ROUND(1. * (t1.winHome + COALESCE(t2.winAway, 0)) / (t1.partidasHome + COALESCE(t2.partidasAway, 0)), 2) AS win_rate
+    FROM tb_partidashome AS t1
     LEFT JOIN tb_partidasaway AS t2
     ON t1.team_id_home = t2.team_id_away
 ),
